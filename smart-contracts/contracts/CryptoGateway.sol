@@ -2,18 +2,27 @@
 pragma solidity ^0.8.20;
 
 contract CryptoGateway {
-    //تعریف مالک (فقط این آدرس اجازه برداشت داره)
+    //address allowed to withdraw funds
     address payable public owner;
 
-    //تعریف رسید (Event) برای ثبت پرداخت‌ها
-    event PaymentReceived(address indexed payer, uint256 amount, string orderId, uint256 timestamp);
+    //payer: the address sent the payment
+    //amount: the amount of wei sent
+    //orderId:
+    //timestamp: block timestamp of the payment
 
-    //سازنده: موقع آپلود قرارداد، آدرس دیپلوی‌کننده میشه مالک
+    event PaymentReceived(
+        address indexed payer,
+        uint256 amount,
+        string orderId,
+        uint256 timestamp
+       );
+
+    // sets the deployer as the contract owner
     constructor() {
         owner = payable(msg.sender);
     }
 
-    //تابع پرداخت: کاربر میاد و پول (ETH) می‌فرسته
+    
     function payWithNativeToken(string memory orderId) external payable {
         require(msg.value > 0, "Amount must be > 0"); // چک میکنیم مبلغ صفر نباشه
         
